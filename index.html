@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, Pinni ❤️ | A Journey Through Memories</title>
+  <meta name="description"
+    content="A world-class, premium, cinematic interactive birthday experience dedicated to Pinni.">
+
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+  <!-- Floating Audio Control -->
+  <div class="top-control-bar">
+    <button class="icon-btn" id="audio-toggle-btn" title="Toggle Background Music">
+      <i data-lucide="music"></i> <span id="audio-btn-label">Pause Music</span>
+    </button>
+  </div>
+
+  <!-- Background Looping Music -->
+  <audio id="bg-music" src="music/music.mp3" loop preload="auto"></audio>
+
+  <!-- Loading Screen Overlay -->
+  <div id="loader-overlay">
+    <canvas id="loader-canvas" class="loader-canvas"></canvas>
+    <div class="loader-quote">"Some people make life beautiful simply by being in it."</div>
+    <div class="loader-subtitle">Loading Pinni's Memory Museum...</div>
+    <div class="progress-container">
+      <div class="progress-bar" id="loader-progress"></div>
+    </div>
+  </div>
+
+  <!-- Ambient Particles & World Canvas -->
+  <canvas id="ambient-canvas"></canvas>
+
+  <!-- Main Scrollable Content Wrapper -->
+  <main id="main-content">
+
+    <!-- 1. HERO SECTION -->
+    <section class="hero-section" id="hero">
+      <div class="hero-sun-backdrop"></div>
+      <h1 class="hero-title">A small tribute to our most loved member of the family </h1>
+      <p class="hero-subtitle">
+        Every smile... Every journey... Every memory...<br>
+        Makes our family brighter because of you.<br> click below to start
+      </p>
+      <button class="hero-btn" id="begin-journey-btn">
+        Begin the Journey <i data-lucide="arrow-down" style="display:inline; vertical-align:middle; width:18px;"></i>
+      </button>
+    </section>
+
+    <!-- 2. ALTERNATING PHOTO FLY-IN GALLERY SECTION -->
+    <section id="alternating-gallery-section">
+      <h2 class="section-title"> a few words</h2>
+      <p class="section-subtitle">Cherished moments captured in time</p>
+
+      <div class="alternating-gallery" id="alternating-gallery">
+        <!-- Dynamically populated with 29 photo rows sliding Left and Right alternatively -->
+      </div>
+    </section>
+
+    <!-- 3. MEMORY TIMELINE & SCRAPBOOK -->
+    <section id="timeline">
+      <h2 class="section-title">Memories We Treasure</h2>
+      <p class="section-subtitle"> of love, laughter, and family</p>
+
+      <div class="timeline-scrapbook-wrapper">
+        <div class="timeline-vine-stem" id="vine-stem"></div>
+
+        <div id="timeline-nodes-container">
+          <!-- Timeline scrapbook nodes generated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FINAL LETTER SECTION -->
+    <section class="letter-section" id="final-letter">
+      <div class="letter-paper">
+        <h3 class="letter-salutation">Dear Pinni,</h3>
+        <p class="letter-body-text">
+          Today is not just another birthday. It is a celebration of the kindness, warmth, strength, and love that you
+          have shared with everyone around you.
+        </p>
+        <p class="letter-body-text">
+          Every photograph here holds a memory. Every memory holds a smile. Every smile reminds us how fortunate we are
+          to have you in our lives.
+        </p>
+        <p class="letter-body-text">
+          May your heart always be filled with happiness. May your dreams continue to blossom. May every new sunrise
+          bring you peace and endless joy.
+        </p>
+        <div class="letter-signature">With all our love,<br>Nikky</div>
+        <div style="text-align: center;">
+          <span class="heart-pulsing-center">❤️</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="lightbox-modal" id="lightbox-modal">
+    <div class="lightbox-content">
+      <button class="lightbox-close-btn" id="lightbox-close">&times;</button>
+      <img src="" alt="Memory Photograph" class="lightbox-img" id="lightbox-img">
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- JavaScript Modules -->
+  <!-- 1. GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Custom Scripts -->
+  <script src="js/three-scene.js"></script>
+  <script src="js/scroller.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+  </script>
+</body>
+
+</html>
