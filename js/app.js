@@ -57,7 +57,6 @@ const App = {
     audio.volume = 0.6;
     audio.loop = true;
 
-    let isPlaying = false;
     let scrolledToLetter = false;
 
     // Listen to timeupdate for exactly 1:40 (100 seconds) mark
@@ -71,40 +70,43 @@ const App = {
       }
     });
 
-    const playAudio = () => {
-      if (isPlaying) return;
-      audio.play().then(() => {
-        isPlaying = true;
-        if (label) label.textContent = 'Pause Music';
-      }).catch(err => {
-        console.log('Autoplay deferred until user interaction');
-      });
+    // Sync button label directly with actual Audio play/pause state
+    audio.addEventListener('play', () => {
+      if (label) label.textContent = 'Pause Music';
+    });
+
+    audio.addEventListener('pause', () => {
+      if (label) label.textContent = 'Play Music';
+    });
+
+    const tryPlayAudio = () => {
+      if (audio.paused) {
+        audio.play().catch(err => {
+          console.log('Autoplay deferred until user interaction');
+        });
+      }
     };
 
     // Auto-play on first user interaction anywhere on the page
     const enableAudioOnUserGesture = () => {
-      playAudio();
+      tryPlayAudio();
       window.removeEventListener('click', enableAudioOnUserGesture);
-      window.removeEventListener('keydown', enableAudioOnUserGesture);
+      window.removeEventListener('scroll', enableAudioOnUserGesture);
       window.removeEventListener('touchstart', enableAudioOnUserGesture);
     };
 
     window.addEventListener('click', enableAudioOnUserGesture);
-    window.addEventListener('keydown', enableAudioOnUserGesture);
+    window.addEventListener('scroll', enableAudioOnUserGesture, { passive: true });
     window.addEventListener('touchstart', enableAudioOnUserGesture);
 
     // Toggle button handler
     if (toggleBtn) {
       toggleBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        if (isPlaying) {
-          audio.pause();
-          isPlaying = false;
-          if (label) label.textContent = 'Play Music';
-        } else {
+        if (audio.paused) {
           audio.play();
-          isPlaying = true;
-          if (label) label.textContent = 'Pause Music';
+        } else {
+          audio.pause();
         }
       });
     }
