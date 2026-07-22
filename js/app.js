@@ -52,12 +52,22 @@ const App = {
     const audio = document.getElementById('bg-music');
     const toggleBtn = document.getElementById('audio-toggle-btn');
     const label = document.getElementById('audio-btn-label');
+    const loaderOverlay = document.getElementById('loader-overlay');
 
     if (!audio) return;
     audio.volume = 0.6;
     audio.loop = true;
 
     let scrolledToLetter = false;
+
+    // Sync button label directly with actual Audio play/pause state
+    audio.addEventListener('play', () => {
+      if (label) label.textContent = 'Pause Music';
+    });
+
+    audio.addEventListener('pause', () => {
+      if (label) label.textContent = 'Play Music';
+    });
 
     // Listen to timeupdate for exactly 1:40 (100 seconds) mark
     audio.addEventListener('timeupdate', () => {
@@ -70,41 +80,37 @@ const App = {
       }
     });
 
-    // Sync button label directly with actual Audio play/pause state
-    audio.addEventListener('play', () => {
-      if (label) label.textContent = 'Pause Music';
-    });
-
-    audio.addEventListener('pause', () => {
-      if (label) label.textContent = 'Play Music';
-    });
-
     const tryPlayAudio = () => {
       if (audio.paused) {
         audio.play().catch(err => {
-          console.log('Autoplay deferred until user interaction');
+          console.log('Autoplay deferred until user gesture:', err);
         });
       }
     };
 
-    // Auto-play on first user interaction anywhere on the page
-    const enableAudioOnUserGesture = () => {
-      tryPlayAudio();
-      window.removeEventListener('click', enableAudioOnUserGesture);
-      window.removeEventListener('scroll', enableAudioOnUserGesture);
-      window.removeEventListener('touchstart', enableAudioOnUserGesture);
-    };
+    // 1. Attempt play immediately
+    tryPlayAudio();
 
-    window.addEventListener('click', enableAudioOnUserGesture);
-    window.addEventListener('scroll', enableAudioOnUserGesture, { passive: true });
-    window.addEventListener('touchstart', enableAudioOnUserGesture);
+    // 2. Attempt play on window load
+    window.addEventListener('load', tryPlayAudio);
+
+    // 3. Attempt play when clicking loader overlay
+    if (loaderOverlay) {
+      loaderOverlay.addEventListener('click', tryPlayAudio);
+    }
+
+    // 4. Attempt play on ANY user interaction anywhere on the document
+    const gestureEvents = ['click', 'pointerdown', 'touchstart', 'touchend', 'scroll', 'keydown'];
+    gestureEvents.forEach(evt => {
+      window.addEventListener(evt, tryPlayAudio, { passive: true });
+    });
 
     // Toggle button handler
     if (toggleBtn) {
       toggleBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         if (audio.paused) {
-          audio.play();
+          audio.play().catch(() => {});
         } else {
           audio.pause();
         }
@@ -138,6 +144,12 @@ const App = {
     const btn = document.getElementById('begin-journey-btn');
     if (btn) {
       btn.addEventListener('click', () => {
+        // Force audio play on journey start
+        const audio = document.getElementById('bg-music');
+        if (audio && audio.paused) {
+          audio.play().catch(() => {});
+        }
+
         const target = document.getElementById('alternating-gallery-section');
         if (target) target.scrollIntoView({ behavior: 'smooth' });
       });
